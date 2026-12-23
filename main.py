@@ -124,7 +124,7 @@ COFFEE, COFFEE_L = (92, 52, 30), (122, 74, 42)
 MUG, MUG_D = (44, 140, 160), (32, 108, 126)
 
 vgrad(0, 700, WALL_T, WALL_B)
-# crooked picture frame on the wall
+# crooked picture frame on the wall: something happened here
 poly([(742, 92), (946, 128), (922, 300), (718, 264)], (120, 78, 48))
 poly([(762, 118), (922, 146), (904, 278), (744, 250)], (190, 220, 228))
 circle(850, 180, 34, (250, 204, 92))
@@ -140,6 +140,9 @@ rect(0, 690, 1024, 1024, WOOD)
 for yy in (748, 824, 906):
     rect(0, yy, 1024, yy + 5, WOOD_D)
 rect(0, 690, 1024, 706, (196, 132, 84))
+# soft shadows grounding cat and mug on the tabletop
+ellipse(372, 946, 260, 44, (146, 90, 52))
+ellipse(770, 920, 190, 36, (146, 90, 52))
 
 # coffee spill (drawn before cat/mug so they sit in it)
 ellipse(726, 884, 268, 74, COFFEE)
@@ -148,14 +151,13 @@ ellipse(836, 848, 120, 38, COFFEE_L)
 ellipse(726, 878, 210, 52, COFFEE_L)
 for (x, y, r) in ((452, 828, 13), (486, 884, 9), (930, 922, 15), (958, 856, 8), (540, 936, 11)):
     circle(x, y, r, COFFEE)
-# paw-print trail from the mug to the cat
+# paw-print trail from the mug to the cat: the evidence
 for (x, y, a) in ((612, 952, -0.4), (520, 976, 0.3), (452, 944, -0.3)):
     ellipse(x, y, 17, 13, COFFEE)
     for dx, dy in ((-20, -14), (-7, -20), (7, -20), (20, -14)):
         circle(x + dx, y + dy, 6, COFFEE)
 
 # tail curled around, tip twitching up
-curve((540, 900), (660, 950), (648, 812), 52, CAT)
 curve((540, 900), (660, 950), (648, 812), 52, CAT)
 for t in (0.55, 0.72, 0.88):
     x = (1-t)**2*540 + 2*(1-t)*t*660 + t*t*648
@@ -241,5 +243,11 @@ circle(610, 920, 10, COFFEE)
 for x in (700, 790):
     curve((x, 800), (x - 34, 740), (x + 6, 682), 9, (255, 250, 240))
     curve((x + 6, 682), (x + 40, 640), (x + 2, 596), 9, (255, 250, 240))
+# innocent sparkles around the halo, plus the fallen spoon as evidence
+for (x, y) in ((238, 196), (512, 178), (372, 140)):
+    line(x - 18, y, x + 18, y, 7, (255, 226, 130))
+    line(x, y - 18, x, y + 18, 7, (255, 226, 130))
+ellipse(566, 896, 30, 16, (210, 216, 224))
+line(588, 888, 650, 852, 12, (190, 198, 208))
 
 save()
